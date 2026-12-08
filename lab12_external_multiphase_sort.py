@@ -2,7 +2,6 @@ import heapq
 import tempfile
 from pathlib import Path
 
-
 def external_sort(numbers, chunk_size):
     with tempfile.TemporaryDirectory() as directory:
         first = Path(directory) / "first.txt"
@@ -35,9 +34,9 @@ def external_sort(numbers, chunk_size):
                     target = first_file if index % 2 == 0 else second_file
                     target.write(run + "\n")
 
-numbers = list(map(int, input("Введите числа через пробел: ").split()))
-chunk_size = int(input("Введите размер части: "))
-if chunk_size < 1:
+input_numbers = list(map(int, input("Введите числа через пробел: ").split()))
+part_size = int(input("Введите размер части: "))
+if part_size < 1:
     print("Размер части должен быть положительным")
 else:
-    print("Отсортированный массив:", *external_sort(numbers, chunk_size))
+    print("Отсортированный массив:", *external_sort(input_numbers, part_size))
